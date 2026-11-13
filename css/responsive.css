@@ -1,0 +1,73 @@
+/* =========================================================
+   HARLY — Coffee_4 responsive rules
+   Base breakpoints and layout: Coffee_1
+   Drawer & mobile cart additions: Coffee_3 behaviour
+   ========================================================= */
+
+@media (max-width: 900px) {
+  .product-grid { grid-template-columns: repeat(2, 1fr); }
+  .section { padding: 75px 6%; }
+  .hero { padding: 45px 6%; min-height: 500px; }
+  .hero-image { height: 360px; }
+  .order-section { gap: 4%; }
+  .cart-drawer-panel { width: min(400px, 100%); }
+}
+
+@media (max-width: 650px) {
+  .site-header { height: 66px; padding: 0 5%; justify-content: flex-start; }
+  .brand { order: 1; }
+  .menu-toggle { display: block; order: 2; margin-inline-end: auto; }
+  nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+    background: var(--color-surface);
+    padding: 18px 7%;
+    flex-direction: column;
+    gap: 15px;
+    border-bottom: 1px solid var(--color-border);
+    box-shadow: 0 14px 24px var(--color-shadow-soft);
+  }
+  nav.open { display: flex; }
+  nav a { color: var(--color-text); opacity: 1; padding: 2px 0; font-size: 15px; }
+  nav a:hover { color: var(--color-accent-dark); }
+  .cart-link { order: 3; margin: 0; width: 38px; height: 38px; }
+
+  .hero { grid-template-columns: 1fr; padding: 45px 7%; gap: 30px; }
+  .hero-image { height: 270px; grid-row: 1; }
+  .hero h1 { font-size: 48px; }
+  .section-heading { align-items: start; gap: 20px; flex-direction: column; }
+  .search-box { width: 100%; }
+  .search-box input { flex: 1; min-width: 0; }
+  .product-grid { gap: 12px; }
+  .product-image { height: 145px; }
+  .product-info { padding: 12px; }
+  .product-info h3 { font-size: 19px; }
+  .product-info p { font-size: 11px; }
+  .order-section { grid-template-columns: 1fr; gap: 25px; }
+  .intro h2, .section-heading h2, .order-section h2 { font-size: 35px; }
+  .cart-panel { padding: 20px; }
+
+  /* Inline order cart: keep controls usable on narrow screens */
+  .cart-row { flex-wrap: wrap; }
+  .cart-row-controls { width: 100%; justify-content: space-between; margin-top: 6px; }
+  .cart-row-total { margin-inline-start: auto; }
+
+  /* Side drawer becomes full width on phones, still a side panel */
+  .cart-drawer-panel {
+    width: 100%;
+    border-inline-start: 0;
+    padding: 20px 6% calc(20px + env(safe-area-inset-bottom, 0px));
+  }
+  .cart-bar { display: flex; font-size: 13px; padding: 12px 16px; }
+  body.has-cart { padding-bottom: 84px; }
+  footer { padding: 45px 18px; }
+}
+
+@media (max-width: 380px) {
+  .product-grid { grid-template-columns: 1fr; }
+  .product-image { height: 200px; }
+  .cart-drawer-header h3 { font-size: 24px; }
+}
