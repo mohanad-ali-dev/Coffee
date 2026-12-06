@@ -70,7 +70,7 @@ You can also open `index.html` directly in a browser.
 
 ## Configuration
 
-Update `js/config.js` to change the WhatsApp business number, currency label, delivery fee, or opening hours.
+Update `js/config.js` to change the WhatsApp business number, currency (currently USD), delivery fee, or opening hours. Prices are formatted as US dollars throughout the menu, cart, and WhatsApp order summary.
 
 Product names, categories, prices, and descriptions are maintained in `js/products.js`.
 
