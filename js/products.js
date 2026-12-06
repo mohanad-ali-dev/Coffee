@@ -13,5 +13,6 @@ const PRODUCTS = [
   { id: 12, name: "Honey Cake", english: "Honey Cake", category: "dessert", price: 5000, description: "Soft layers with a delicate honey flavor." },
   { id: 13, name: "Chocolate Cookies", english: "Chocolate Cookies", category: "dessert", price: 3000, description: "Crunchy cookies filled with chocolate chips." },
   { id: 14, name: "Cheesecake", english: "Cheesecake", category: "dessert", price: 6000, description: "Creamy cheesecake on a buttery biscuit base." },
-  { id: 15, name: "Brownies", english: "Brownies", category: "dessert", price: 4500, description: "Rich, fudgy chocolate squares." }
+  { id: 15, name: "Brownies", english: "Brownies", category: "dessert", price: 4500, description: "Rich, fudgy chocolate squares." },
+  { id: 16, name: "Iced Matcha Latte", english: "Iced Matcha Latte", category: "other", price: 5500, description: "A creamy blend of earthy matcha, milk, and ice." }
 ];
