@@ -1,14 +1,14 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#1F2E27">
-  <meta name="description" content="مقهى هارلي: قهوة مختارة، مشروبات وحلويات في أجواء هادئة. اطلب عبر واتساب مع التوصيل أو الاستلام.">
-  <title>هارلي | قهوتك على مزاجك</title>
+  <meta name="description" content="HARLY Café — thoughtfully crafted coffee, refreshing drinks, and desserts. Order through WhatsApp for delivery or pickup.">
+  <title>HARLY Café | Your Coffee, Your Moment</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="icon/css/all.min.css">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/responsive.css">
@@ -16,11 +16,11 @@
 <body>
 <header class="site-header">
   <a class="brand" href="#home">HARLY<span>.</span></a>
-  <button class="menu-toggle" id="menuToggle" type="button" aria-label="فتح القائمة" aria-controls="mainNav" aria-expanded="false"><i class="fa-solid fa-bars" aria-hidden="true"></i></button>
-  <nav id="mainNav" aria-label="التنقل الرئيسي">
-    <a href="#home">الرئيسية</a><a href="#menu">قائمتنا</a><a href="#story">حكايتنا</a><a href="#contact">تواصل معنا</a>
+  <nav id="mainNav" aria-label="Main navigation">
+    <a href="#home">Home</a><a href="#menu">Menu</a><a href="#story">Our Story</a><a href="#contact">Contact</a>
   </nav>
-  <button class="cart-link" id="cartToggle" type="button" aria-label="فتح سلة الطلبات" aria-controls="cartDrawer" aria-expanded="false">
+  <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation menu" aria-controls="mainNav" aria-expanded="false"><i class="fa-solid fa-bars" aria-hidden="true"></i></button>
+  <button class="cart-link" id="cartToggle" type="button" aria-label="Open shopping cart" aria-controls="cartDrawer" aria-expanded="false">
     <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i><span id="cartCount" aria-live="polite">0</span>
   </button>
 </header>
@@ -28,66 +28,66 @@
 <main>
 <section class="hero" id="home">
   <div class="hero-content">
-    <p class="eyebrow">قهوة تُحضّر بحب</p>
-    <h1>لحظتك الهادئة<br><em>تبدأ من هنا</em></h1>
-    <p>في هارلي، لكل فنجان حكاية ولكل لحظة مذاق يستحق أن يُعاش.</p>
-    <a class="button" href="#menu">اكتشف قائمتنا <i class="fa-solid fa-arrow-left" aria-hidden="true"></i></a>
+    <p class="eyebrow">Coffee, crafted with care</p>
+    <h1>Your quiet moment<br><em>starts right here</em></h1>
+    <p>At HARLY, every cup has a story and every moment deserves a taste worth remembering.</p>
+    <a class="button" href="#menu">Explore Our Menu <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
   </div>
-  <div class="hero-image" role="img" aria-label="صورة أجواء الكافيه"></div>
+  <div class="hero-image" role="img" aria-label="A warm and inviting café atmosphere"></div>
 </section>
 
 <section class="intro section" id="story">
-  <p class="eyebrow">أهلاً بك في هارلي</p>
-  <h2>مساحة صغيرة لأوقات<br>كبيرة المعنى</h2>
-  <p>اختر قهوتك المفضلة، خذ نفساً عميقاً، واترك لنا مهمة تحسين يومك.</p>
+  <p class="eyebrow">Welcome to HARLY</p>
+  <h2>A little space for<br>moments that matter</h2>
+  <p>Choose your favorite coffee, take a deep breath, and let us make your day a little better.</p>
 </section>
 
 <section class="menu-section section" id="menu">
-  <div class="section-heading"><div><p class="eyebrow">اختياراتنا</p><h2>القائمة</h2></div>
-    <label class="search-box"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><input id="searchInput" type="search" placeholder="ابحث عن منتج..." aria-label="البحث عن منتج"></label>
+  <div class="section-heading"><div><p class="eyebrow">Made for your taste</p><h2>Our Menu</h2></div>
+    <label class="search-box"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><input id="searchInput" type="search" placeholder="Search the menu..." aria-label="Search products"></label>
   </div>
-  <div class="filters" id="filters" role="group" aria-label="تصفية القائمة">
-    <button class="filter active" type="button" data-category="all">الكل</button>
-    <button class="filter" type="button" data-category="hot">قهوة ساخنة</button>
-    <button class="filter" type="button" data-category="cold">قهوة باردة</button>
-    <button class="filter" type="button" data-category="other">بدون قهوة</button>
-    <button class="filter" type="button" data-category="dessert">حلويات</button>
+  <div class="filters" id="filters" role="group" aria-label="Filter menu items">
+    <button class="filter active" type="button" data-category="all">All</button>
+    <button class="filter" type="button" data-category="hot">Hot Coffee</button>
+    <button class="filter" type="button" data-category="cold">Iced Coffee</button>
+    <button class="filter" type="button" data-category="other">Non-Coffee</button>
+    <button class="filter" type="button" data-category="dessert">Desserts</button>
   </div>
   <div class="product-grid" id="productGrid"></div>
 </section>
 
 <section class="order-section section" id="order">
-  <div><p class="eyebrow">جاهز لطلبك؟</p><h2>خلّي مزاجك علينا</h2><p>التوصيل والاستلام متاحان، ورسوم التوصيل حالياً مجاناً.</p></div>
+  <div><p class="eyebrow">Ready to order?</p><h2>Leave the good taste to us</h2><p>Choose delivery or café pickup. Delivery is currently free.</p></div>
   <div class="cart-panel">
-    <h3>سلة طلباتك <span id="cartTotalLabel">0 ج.س</span></h3>
-    <div id="cartItems"><p class="empty-cart">سلتك فارغة حالياً</p></div>
+    <h3>Your Cart <span id="cartTotalLabel">0 SDG</span></h3>
+    <div id="cartItems"><p class="empty-cart">Your cart is currently empty.</p></div>
     <div class="order-options">
-      <label>طريقة الاستلام<select id="fulfillment"><option value="توصيل">توصيل</option><option value="استلام من الكافيه">استلام من الكافيه</option></select></label>
-      <label>اسمك<input id="customerName" type="text" placeholder="الاسم" autocomplete="name"></label>
-      <label>رقم الهاتف<input id="customerPhone" type="tel" placeholder="رقم للتواصل" autocomplete="tel" inputmode="tel"></label>
-      <label>العنوان أو ملاحظات الطلب<textarea id="customerAddress" rows="2" placeholder="العنوان أو أي تفاصيل إضافية" autocomplete="street-address"></textarea></label>
+      <label>Fulfillment method<select id="fulfillment"><option value="Delivery">Delivery</option><option value="Café pickup">Café pickup</option></select></label>
+      <label>Your name<input id="customerName" type="text" placeholder="Full name" autocomplete="name"></label>
+      <label>Phone number<input id="customerPhone" type="tel" placeholder="Contact number" autocomplete="tel" inputmode="tel"></label>
+      <label>Address or order notes<textarea id="customerAddress" rows="2" placeholder="Delivery address or additional details" autocomplete="street-address"></textarea></label>
     </div>
-    <button class="button full-width" id="sendOrder" type="button">إرسال الطلب عبر واتساب <i class="fa-brands fa-whatsapp" aria-hidden="true"></i></button>
-    <small>يتم إرسال تفاصيل الطلب إلى واتساب لتأكيده.</small>
+    <button class="button full-width" id="sendOrder" type="button">Send Order via WhatsApp <i class="fa-brands fa-whatsapp" aria-hidden="true"></i></button>
+    <small>Your order details will be sent to WhatsApp for confirmation.</small>
   </div>
 </section>
 </main>
 
 <footer id="contact">
   <a class="brand" href="#home">HARLY<span>.</span></a>
-  <p>قهوتك، لحظتك، حكايتك.</p>
+  <p>Your coffee. Your moment. Your story.</p>
   <div class="socials">
     <a href="https://www.instagram.com/mohanad.ali.adam" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
     <a href="https://www.facebook.com/mohanad.ali.adam" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a>
     <a href="https://wa.me/249933087778" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></a>
-    <a href="https://maps.app.goo.gl/v5dYSswkQFL47Qpn8?g_st=ac" target="_blank" rel="noopener" aria-label="الموقع"><i class="fa-solid fa-location-dot" aria-hidden="true"></i></a>
+    <a href="https://maps.app.goo.gl/v5dYSswkQFL47Qpn8?g_st=ac" target="_blank" rel="noopener" aria-label="Find us"><i class="fa-solid fa-location-dot" aria-hidden="true"></i></a>
   </div>
-  <p class="hours">يومياً 8 صباحاً – 10 مساءً | الجمعة حتى منتصف الليل</p>
+  <p class="hours">Daily: 8:00 AM – 10:00 PM | Fridays until midnight</p>
   <small>© 2026 HARLY Café</small>
 </footer>
 
 <button class="cart-bar" id="cartBar" type="button" aria-controls="cartDrawer" aria-expanded="false" hidden>
-  <span id="cartBarCount">0 في السلة</span><span>عرض السلة</span><span id="cartBarTotal">0 ج.س</span>
+  <span id="cartBarCount">0 items</span><span>View Cart</span><span id="cartBarTotal">0 SDG</span>
 </button>
 
 <div class="cart-drawer" id="cartDrawer" hidden>
@@ -95,19 +95,19 @@
   <aside class="cart-drawer-panel" role="dialog" aria-modal="true" aria-labelledby="cartDrawerTitle">
     <header class="cart-drawer-header">
       <div>
-        <p class="eyebrow">طلبك</p>
-        <h3 id="cartDrawerTitle">سلة الطلبات</h3>
+        <p class="eyebrow">Your order</p>
+        <h3 id="cartDrawerTitle">Shopping Cart</h3>
       </div>
-      <button class="drawer-close" id="cartClose" type="button" aria-label="إغلاق السلة" data-cart-close><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+      <button class="drawer-close" id="cartClose" type="button" aria-label="Close cart" data-cart-close><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
     </header>
-    <p class="drawer-count" id="drawerCount">السلة فارغة</p>
+    <p class="drawer-count" id="drawerCount">Your cart is empty</p>
     <div class="drawer-items" id="drawerItems">
-      <p class="empty-cart">أضف منتجاً من القائمة لتظهر تفاصيل طلبك هنا.</p>
+      <p class="empty-cart">Add an item from the menu to see your order here.</p>
     </div>
     <div class="cart-drawer-footer">
-      <div class="drawer-total"><span>الإجمالي</span><strong id="drawerTotal">0 ج.س</strong></div>
-      <button class="button full-width" id="drawerCheckout" type="button">متابعة الطلب <i class="fa-solid fa-arrow-left" aria-hidden="true"></i></button>
-      <small>أكمل بياناتك في قسم الطلب ثم أرسل عبر واتساب.</small>
+      <div class="drawer-total"><span>Total</span><strong id="drawerTotal">0 SDG</strong></div>
+      <button class="button full-width" id="drawerCheckout" type="button">Continue to Checkout <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+      <small>Complete your details in the order section, then send your order via WhatsApp.</small>
     </div>
   </aside>
 </div>

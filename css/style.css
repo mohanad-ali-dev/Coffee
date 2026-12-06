@@ -24,8 +24,8 @@
   --color-shadow-soft: rgba(15, 22, 18, .14);
 
   /* ---- Typography ---- */
-  --font-body: 'Cairo', sans-serif;
-  --font-display: 'Amiri', serif;
+  --font-body: 'DM Sans', sans-serif;
+  --font-display: 'Playfair Display', Georgia, serif;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -389,7 +389,7 @@ footer small { color: var(--color-on-dark-muted); }
   inset: 0;
   z-index: 50;
   display: flex;
-  justify-content: flex-end; /* RTL: panel on the left edge */
+  justify-content: flex-end; /* LTR: panel enters from the right edge */
 }
 .cart-drawer-overlay {
   position: absolute;
@@ -411,7 +411,7 @@ footer small { color: var(--color-on-dark-muted); }
   animation: drawer-in .3s ease both;
 }
 @keyframes drawer-in {
-  from { transform: translateX(-100%); opacity: .6; }
+  from { transform: translateX(100%); opacity: .6; }
   to { transform: translateX(0); opacity: 1; }
 }
 .cart-drawer-header {
