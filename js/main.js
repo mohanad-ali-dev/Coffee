@@ -37,7 +37,7 @@ let activeCategory = "all";
 let lastFocusedElement = null;
 let orderInView = false;
 
-const money = (value) => `${value.toLocaleString("en-US")} ${CONFIG.currency}`;
+const money = (value) => new Intl.NumberFormat("en-US", { style: "currency", currency: CONFIG.currency, minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(value);
 const orderTotal = () => Cart.total() + CONFIG.deliveryFee;
 const imagePath = (id) => `images/products/product-${String(id).padStart(2, "0")}.webp`;
 
