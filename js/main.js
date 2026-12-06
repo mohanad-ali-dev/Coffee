@@ -1,7 +1,7 @@
 /* =========================================================
-   HARLY — UI logic
-   Products, filters, cart rendering, mobile nav, drawer,
-   customer form and WhatsApp order.
+   HARLY — User interface logic
+   Products, filters, cart rendering, mobile navigation,
+   cart drawer, customer form, and WhatsApp ordering.
    ========================================================= */
 
 const productGrid = document.getElementById("productGrid");
@@ -71,18 +71,18 @@ function renderProducts() {
         <p>${escapeHtml(product.description)}</p>
         <div class="product-bottom">
           <span class="price">${money(product.price)}</span>
-          <button class="add-button" type="button" data-add="${product.id}" aria-label="إضافة ${escapeHtml(product.name)}">
+          <button class="add-button" type="button" data-add="${product.id}" aria-label="Add ${escapeHtml(product.name)}">
             <i class="fa-solid fa-plus" aria-hidden="true"></i>
           </button>
         </div>
       </div>
-    </article>`).join("") || '<p class="grid-empty">لا توجد منتجات مطابقة.</p>';
+    </article>`).join("") || '<p class="grid-empty">No matching products found.</p>';
 }
 
 /* ---- Cart rendering (inline panel + drawer + header + bar) ---- */
 function updateCartBar() {
   const count = Cart.count();
-  cartBarCount.textContent = count === 1 ? "منتج واحد" : `${count} في السلة`;
+  cartBarCount.textContent = count === 1 ? "1 item" : `${count} items`;
   cartBarTotal.textContent = money(orderTotal());
   cartBar.hidden = count === 0 || orderInView;
 }
@@ -94,14 +94,14 @@ function renderCart() {
   cartCount.textContent = count;
   cartTotalLabel.textContent = money(total);
   drawerTotal.textContent = money(total);
-  drawerCount.textContent = count === 0 ? "السلة فارغة" : `عدد المنتجات: ${count}`;
+  drawerCount.textContent = count === 0 ? "Your cart is empty" : `Items in cart: ${count}`;
   drawerCheckout.disabled = count === 0;
   document.body.classList.toggle("has-cart", count > 0);
   updateCartBar();
 
   if (Cart.items.length === 0) {
-    cartItemsEl.innerHTML = '<p class="empty-cart">سلتك فارغة حالياً</p>';
-    drawerItems.innerHTML = '<p class="empty-cart">أضف منتجاً من القائمة لتظهر تفاصيل طلبك هنا.</p>';
+    cartItemsEl.innerHTML = '<p class="empty-cart">Your cart is currently empty</p>';
+    drawerItems.innerHTML = '<p class="empty-cart">Add an item from the menu to see your order here.</p>';
     return;
   }
 
@@ -113,20 +113,20 @@ function renderCart() {
       <div class="cart-row">
         <div class="cart-row-main">
           <strong>${escapeHtml(product.name)}</strong>
-          <span>${money(product.price)} للقطعة</span>
+          <span>${money(product.price)} per item</span>
         </div>
         <div class="cart-row-controls">
           <div class="qty-stepper qty-stepper--small">
-            <button type="button" data-decrease="${product.id}" aria-label="تقليل ${escapeHtml(product.name)}">
+            <button type="button" data-decrease="${product.id}" aria-label="Decrease ${escapeHtml(product.name)}">
               <i class="fa-solid fa-minus" aria-hidden="true"></i>
             </button>
             <b>${item.quantity}</b>
-            <button type="button" data-increase="${product.id}" aria-label="زيادة ${escapeHtml(product.name)}">
+            <button type="button" data-increase="${product.id}" aria-label="Increase ${escapeHtml(product.name)}">
               <i class="fa-solid fa-plus" aria-hidden="true"></i>
             </button>
           </div>
           <strong class="cart-row-total">${money(product.price * item.quantity)}</strong>
-          <button class="cart-remove" type="button" data-remove="${product.id}" aria-label="حذف ${escapeHtml(product.name)}">
+          <button class="cart-remove" type="button" data-remove="${product.id}" aria-label="Remove ${escapeHtml(product.name)}">
             <i class="fa-solid fa-trash" aria-hidden="true"></i>
           </button>
         </div>
@@ -142,19 +142,19 @@ function renderCart() {
         <div class="drawer-item-main">
           <div class="drawer-item-info">
             <strong>${escapeHtml(product.name)}</strong>
-            <small>${money(product.price)} للقطعة</small>
+            <small>${money(product.price)} per item</small>
           </div>
-          <button class="drawer-remove" type="button" data-remove="${product.id}" aria-label="حذف ${escapeHtml(product.name)}">
+          <button class="drawer-remove" type="button" data-remove="${product.id}" aria-label="Remove ${escapeHtml(product.name)}">
             <i class="fa-solid fa-trash" aria-hidden="true"></i>
           </button>
         </div>
         <div class="drawer-item-bottom">
           <div class="qty-stepper">
-            <button type="button" data-decrease="${product.id}" aria-label="تقليل ${escapeHtml(product.name)}">
+            <button type="button" data-decrease="${product.id}" aria-label="Decrease ${escapeHtml(product.name)}">
               <i class="fa-solid fa-minus" aria-hidden="true"></i>
             </button>
             <b>${item.quantity}</b>
-            <button type="button" data-increase="${product.id}" aria-label="زيادة ${escapeHtml(product.name)}">
+            <button type="button" data-increase="${product.id}" aria-label="Increase ${escapeHtml(product.name)}">
               <i class="fa-solid fa-plus" aria-hidden="true"></i>
             </button>
           </div>
@@ -164,11 +164,11 @@ function renderCart() {
   }).join("");
 }
 
-/* ---- Mobile navigation (Coffee_1 mechanism preserved) ---- */
+/* ---- Mobile navigation ---- */
 function setNav(open) {
   mainNav.classList.toggle("open", open);
   menuToggle.setAttribute("aria-expanded", String(open));
-  menuToggle.setAttribute("aria-label", open ? "إغلاق القائمة" : "فتح القائمة");
+  menuToggle.setAttribute("aria-label", open ? "Close navigation menu" : "Open navigation menu");
   const icon = menuToggle.querySelector("i");
   if (icon) icon.className = open ? "fa-solid fa-xmark" : "fa-solid fa-bars";
 }
@@ -297,7 +297,7 @@ productGrid.addEventListener("error", (event) => {
 /* ---- WhatsApp order ---- */
 sendOrder.addEventListener("click", () => {
   if (!Cart.items.length) {
-    alert("أضف منتجاً إلى السلة أولاً.");
+    alert("Please add an item to your cart first.");
     return;
   }
 
@@ -306,7 +306,7 @@ sendOrder.addEventListener("click", () => {
   const address = customerAddress.value.trim();
 
   if (!name || !phone) {
-    alert("يرجى كتابة الاسم ورقم الهاتف.");
+    alert("Please enter your name and phone number.");
     return;
   }
 
@@ -317,14 +317,14 @@ sendOrder.addEventListener("click", () => {
   }).filter(Boolean);
 
   const parts = [
-    "طلب جديد من HARLY",
-    `الاسم: ${name}`,
-    `الهاتف: ${phone}`,
-    `طريقة الاستلام: ${fulfillmentEl.value}`
+    "New order from HARLY",
+    `Name: ${name}`,
+    `Phone: ${phone}`,
+    `Fulfillment: ${fulfillmentEl.value}`
   ];
 
-  if (address) parts.push(`العنوان أو ملاحظات الطلب: ${address}`);
-  parts.push("", ...lines, "", `الإجمالي: ${money(orderTotal())}`);
+  if (address) parts.push(`Address or order notes: ${address}`);
+  parts.push("", ...lines, "", `Total: ${money(orderTotal())}`);
 
   const message = encodeURIComponent(parts.join("\n"));
   window.open(`https://wa.me/${CONFIG.whatsappNumber}?text=${message}`, "_blank", "noopener");

@@ -1,6 +1,6 @@
 /* =========================================================
    Cart state, quantities and LocalStorage
-   Keeps Coffee_1's storage key ("harly_cart") and prices.
+   Preserves the existing storage key ("harly_cart") and product prices.
    ========================================================= */
 
 const Cart = (() => {
@@ -14,7 +14,7 @@ const Cart = (() => {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
     } catch (error) {
-      console.warn("تعذّر حفظ السلة في المتصفح:", error);
+      console.warn("Unable to save the cart in this browser:", error);
     }
   }
 
@@ -42,7 +42,7 @@ const Cart = (() => {
         return items;
       }, []);
     } catch (error) {
-      console.warn("تعذّر تحميل السلة المحفوظة:", error);
+      console.warn("Unable to load the saved cart:", error);
       return [];
     }
   }
